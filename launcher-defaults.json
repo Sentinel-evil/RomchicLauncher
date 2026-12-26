@@ -1,0 +1,28 @@
+{
+  "launcherTitle": "ROMCHIC LAUNCHER",
+  "packName": "Romchic Story Pack",
+  "defaultInstance": "1.21.1",
+  "defaultLanBaseUrl": "http://127.0.0.1:8080",
+  "defaultServerIp": "127.0.0.1",
+  "defaultServerPort": 25565,
+  "defaultAutoConnect": true,
+  "defaultOnlineMode": false,
+  "defaultOfflineUsername": "Romchic",
+  "microsoftClientId": "",
+  "defaultRamMb": 8192,
+  "defaultDebugMode": false,
+  "presets": [
+    {
+      "name": "1.21.1 (NeoForge)",
+      "mcVersion": "1.21.1",
+      "loaderType": "neoforge",
+      "loaderVersion": "21.1.266"
+    },
+    {
+      "name": "1.20.1 (Forge)",
+      "mcVersion": "1.20.1",
+      "loaderType": "forge",
+      "loaderVersion": "47.4.10"
+    }
+  ]
+}

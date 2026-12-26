@@ -1,0 +1,40 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RomchicLauncher.LogWindow"
+        Title="Romchic Launcher — Debug Log"
+        Width="820" Height="500"
+        MinWidth="560" MinHeight="340"
+        Background="#14171F">
+
+    <Grid RowDefinitions="Auto,*" Margin="14">
+        <Border Grid.Row="0" Background="#1D222E" CornerRadius="8" Padding="12" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="LAUNCHER &amp; MINECRAFT DEBUG LOG" FontWeight="Bold" FontSize="13" Foreground="#F3F6FC" />
+                    <TextBlock x:Name="LogFilePathText" FontSize="11" Foreground="#8E99B2" Margin="0,2,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <CheckBox x:Name="AutoScrollCheck" Content="Auto-scroll" IsChecked="True" VerticalAlignment="Center" />
+                    <Button Content="Copy All" Click="OnCopyClick" Padding="10,6" />
+                    <Button Content="Clear" Click="OnClearClick" Padding="10,6" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBox Grid.Row="1"
+                 x:Name="LogTextBox"
+                 IsReadOnly="True"
+                 AcceptsReturn="True"
+                 TextWrapping="NoWrap"
+                 FontFamily="Consolas,Menlo,Monospace"
+                 FontSize="12"
+                 Background="#0D1017"
+                 Foreground="#D6E0F0"
+                 BorderBrush="#2D3748"
+                 BorderThickness="1"
+                 CornerRadius="8"
+                 Padding="10"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+    </Grid>
+</Window>

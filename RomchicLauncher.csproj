@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RomchicLauncher</AssemblyName>
+
+    <!-- Optional GUI add-on: pass -p:IncludeGui=false for a pure terminal-only binary -->
+    <IncludeGui Condition="'$(IncludeGui)' == ''">true</IncludeGui>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(IncludeGui)' == 'true'">
+    <DefineConstants>$(DefineConstants);INCLUDE_GUI</DefineConstants>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="launcher-defaults.json" />
+  </ItemGroup>
+
+  <!-- Core Minecraft 1.21.1 & NeoForge dependencies (always included) -->
+  <ItemGroup>
+    <PackageReference Include="CmlLib.Core" Version="4.0.6" />
+    <PackageReference Include="CmlLib.Core.Installer.Forge" Version="1.1.0" />
+    <PackageReference Include="CmlLib.Core.Auth.Microsoft" Version="3.2.2" />
+  </ItemGroup>
+
+  <!-- Optional Avalonia GUI add-on -->
+  <ItemGroup Condition="'$(IncludeGui)' == 'true'">
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(IncludeGui)' != 'true'">
+    <Compile Remove="Gui\**" />
+    <None Remove="Gui\**" />
+  </ItemGroup>
+</Project>
